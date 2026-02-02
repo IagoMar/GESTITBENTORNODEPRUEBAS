@@ -18,6 +18,10 @@ class TernariaMatricula {
   estado
 }
 
+class Asistencia {
+  'fechaAlta : date
+  'fechaBaja : date
+}
 
 entity Ciclo {
   +id_ciclo : int
@@ -40,7 +44,7 @@ entity Modulo {
   nombre : string
 }
 
-entity RAS {
+class RAS {
   +id_ra : int
   codigo_ra : string
   horas : int
@@ -64,7 +68,7 @@ entity Horario {
   hora_fin : time
 }
 
-entity Faltas {
+class Faltas {
   +id_falta : int
   fecha : date
   justificacion : string
@@ -76,24 +80,26 @@ entity Faltas {
 'Alumno "N" }|--|| "1" Curso : pertenece
 'Alumno "N" }|--|{ "N" Grupo : pertenece
 'Grupo "N" }|--|| "1" Curso : pertenece
-Alumno "1" -- "N" TernariaMatricula
-Grupo  "1" -- "N" TernariaMatricula
-Curso  "1" -- "N" TernariaMatricula
 
-Alumno "N" }|--|{ "N" Modulo : matriculado_en
-Alumno "N" }|--|{ "N" RAS : participa_en **Faltas**
+Alumno "1" -down- "N" TernariaMatricula 
+Grupo  "1" -left- "N" TernariaMatricula
+Curso  "1" -right- "N" TernariaMatricula
 
-Grupo }|--|{ Ciclo : pertenece
-Plan }|--|{ Ciclo : pertenece
+Alumno "N" }|-right-|{ "N" Modulo : matriculado_en
+'Alumno "N" }|--|{ "N" RAS : participa_en **Faltas**
+Alumno "1" -- "N" Asistencia : cursa
 
-Modulo }o--|| Curso : pertenece
-RAS }o--|| Modulo : pertenece
+Asistencia "1" -down- "N" Faltas : registra
+Grupo }|-down-|{ Ciclo : pertenece
+Plan }|-right-|{ Ciclo : pertenece
 
-Docente }o--o{ Modulo : imparte
+RAS }o-up-|| Modulo : pertenece
+RAS "1" -- "1" Asistencia : cursa
 
-Horario }o--|| Grupo
-Horario }o--|| Modulo
-Horario }o--|| Docente
+Docente }|-left-|{ RAS : imparte
+
+Horario "1" ||--|| "1" Alumno
+Horario "1" ||--|| "1" Docente
 
 
 
