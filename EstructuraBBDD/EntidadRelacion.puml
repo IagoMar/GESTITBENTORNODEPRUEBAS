@@ -1,0 +1,100 @@
+@startuml
+' === ENTIDADES ===
+
+class Alumno {
+  +id_alumno : int
+  nombre : string
+  apellidos : string
+}
+
+class Curso {
+  +id_curso : int
+  nombre : string
+}
+
+class TernariaMatricula {
+  id
+  fecha
+  estado
+}
+
+
+entity Ciclo {
+  +id_ciclo : int
+  nombre : string
+}
+
+entity Plan {
+  +id_plan : int
+  descripcion : string
+}
+
+class Grupo {
+  +id_grupo : int
+  nombre : string
+}
+
+entity Modulo {
+  +id_modulo : int
+  codigo : string
+  nombre : string
+}
+
+entity RAS {
+  +id_ra : int
+  codigo_ra : string
+  horas : int
+  fecha_inicio : date
+  fecha_fin : date
+  porcentaje : int
+}
+
+entity Docente {
+  +dni : string
+  nombre : string
+  apellidos : string
+  telefono : string
+  email : string
+}
+
+entity Horario {
+  +id_horario : int
+  dia_semana : string
+  hora_inicio : time
+  hora_fin : time
+}
+
+entity Faltas {
+  +id_falta : int
+  fecha : date
+  justificacion : string
+}
+
+' === RELACIONES ===
+
+' Ternaria 🔼
+'Alumno "N" }|--|| "1" Curso : pertenece
+'Alumno "N" }|--|{ "N" Grupo : pertenece
+'Grupo "N" }|--|| "1" Curso : pertenece
+Alumno "1" -- "N" TernariaMatricula
+Grupo  "1" -- "N" TernariaMatricula
+Curso  "1" -- "N" TernariaMatricula
+
+Alumno "N" }|--|{ "N" Modulo : matriculado_en
+Alumno "N" }|--|{ "N" RAS : participa_en **Faltas**
+
+Grupo }|--|{ Ciclo : pertenece
+Plan }|--|{ Ciclo : pertenece
+
+Modulo }o--|| Curso : pertenece
+RAS }o--|| Modulo : pertenece
+
+Docente }o--o{ Modulo : imparte
+
+Horario }o--|| Grupo
+Horario }o--|| Modulo
+Horario }o--|| Docente
+
+
+
+@enduml
