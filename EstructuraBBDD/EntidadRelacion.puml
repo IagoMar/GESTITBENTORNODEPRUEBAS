@@ -1,48 +1,61 @@
 @startuml
-' === ENTIDADES ===
+' =====================================================
+' DIAGRAMA DE CLASES – MODELO DE GESTIÓN ACADÉMICA
+' =====================================================
+' Este diagrama representa la estructura del dominio:
+' alumnos, cursos, grupos, RAS y el control de asistencia
+' y faltas, usando entidades intermedias cuando es necesario
+' (relaciones N–N y ternarias).
+' =====================================================
+
+
+' =========================
+' ENTIDADES PRINCIPALES
+' =========================
 
 class Alumno {
   +id_alumno : int
   nombre : string
   apellidos : string
 }
+' Representa a un estudiante del sistema
+
 
 class Curso {
   +id_curso : int
   nombre : string
 }
+' Curso académico (por ejemplo: 2024–2025)
 
-class TernariaMatricula {
-  id
-  fecha
-  estado
-}
-
-class Asistencia {
-  'fechaAlta : date
-  'fechaBaja : date
-}
-
-entity Ciclo {
-  +id_ciclo : int
-  nombre : string
-}
-
-entity Plan {
-  +id_plan : int
-  descripcion : string
-}
 
 class Grupo {
   +id_grupo : int
   nombre : string
 }
+' Grupo dentro de un curso (A, B, mañana, tarde, etc.)
+
+
+entity Ciclo {
+  +id_ciclo : int
+  nombre : string
+}
+' Ciclo formativo (DAM, DAW, ASIX…)
+
+
+entity Plan {
+  +id_plan : int
+  descripcion : string
+}
+' Plan educativo asociado a un ciclo
+
 
 entity Modulo {
   +id_modulo : int
   codigo : string
   nombre : string
 }
+' Módulo formativo del ciclo
+
 
 class RAS {
   +id_ra : int
@@ -52,6 +65,8 @@ class RAS {
   fecha_fin : date
   porcentaje : int
 }
+' Resultado de Aprendizaje de un módulo
+
 
 entity Docente {
   +dni : string
@@ -60,6 +75,8 @@ entity Docente {
   telefono : string
   email : string
 }
+' Profesor que imparte uno o varios RAS
+
 
 entity Horario {
   +id_horario : int
@@ -67,40 +84,108 @@ entity Horario {
   hora_inicio : time
   hora_fin : time
 }
+' Franja horaria asociada a clases, alumnos y docentes
 
-class Faltas {
+
+' =========================
+' ENTIDADES INTERMEDIAS
+' =========================
+
+class TernariaMatricula {
+  id : int
+  fecha : date
+  estado : string
+}
+' Entidad intermedia que resuelve la relación ternaria:
+' Alumno – Grupo – Curso
+' Se usa porque JPA/UML no soportan ternarias directamente
+
+
+class Asistencia <<Entity>> {}
+' Entidad intermedia que representa la relación N–N
+' entre Alumno y RAS.
+' Es necesaria porque:
+' - la relación tiene significado propio
+' - otras entidades (Falta) dependen de ella
+
+
+class Falta {
   +id_falta : int
   fecha : date
   justificacion : string
 }
+' Falta de asistencia.
+' NO depende directamente de Alumno ni de RAS,
+' sino de una Asistencia concreta.
 
-' === RELACIONES ===
 
-' Ternaria 🔼
-'Alumno "N" }|--|| "1" Curso : pertenece
-'Alumno "N" }|--|{ "N" Grupo : pertenece
-'Grupo "N" }|--|| "1" Curso : pertenece
+' =========================
+' RELACIONES
+' =========================
 
-Alumno "1" -down- "N" TernariaMatricula 
-Grupo  "1" -left- "N" TernariaMatricula
-Curso  "1" -right- "N" TernariaMatricula
+
+' ---------
+' RELACIÓN TERNARIA (resuelta con entidad)
+' ---------
+' Un alumno pertenece a un grupo dentro de un curso concreto
+
+Alumno "1" -left- "N" TernariaMatricula
+Grupo  "1" -right- "N" TernariaMatricula
+Curso  "1" -- "N" TernariaMatricula
+
+
+' ---------
+' MATRÍCULA EN MÓDULOS
+' ---------
+' Un alumno puede matricularse en varios módulos
+' y un módulo puede tener varios alumnos
 
 Alumno "N" }|-right-|{ "N" Modulo : matriculado_en
-'Alumno "N" }|--|{ "N" RAS : participa_en **Faltas**
-Alumno "1" -- "N" Asistencia : cursa
 
-Asistencia "1" -down- "N" Faltas : registra
+
+' ---------
+' ASISTENCIA A RAS
+' ---------
+' Relación N–N entre Alumno y RAS,
+' convertida en entidad intermedia (Asistencia)
+
+Alumno "1" -- "N" Asistencia : asiste
+RAS    "1" -- "N" Asistencia : tiene
+
+
+' ---------
+' FALTAS ASOCIADAS A UNA ASISTENCIA
+' ---------
+' Una asistencia puede registrar varias faltas
+' Una falta no existe sin una asistencia
+
+Asistencia "1" -- "N" Falta : registra
+
+
+' ---------
+' RELACIONES ESTRUCTURALES
+' ---------
+
 Grupo }|-down-|{ Ciclo : pertenece
-Plan }|-right-|{ Ciclo : pertenece
+' Un grupo pertenece a uno o varios ciclos
 
-RAS }o-up-|| Modulo : pertenece
-RAS "1" -- "1" Asistencia : cursa
+Plan }|-up-|{ Ciclo : pertenece
+' Un plan educativo pertenece a uno o varios ciclos
+
+RAS }o-left-|| Modulo : pertenece
+' Un RAS pertenece a un único módulo
 
 Docente }|-left-|{ RAS : imparte
+' Un docente puede impartir varios RAS
 
-Horario "1" ||--|| "1" Alumno
-Horario "1" ||--|| "1" Docente
 
+' ---------
+' HORARIOS
+' ---------
+' Un horario puede estar asociado a varios alumnos y docentes
+
+Horario "1" ||--|{ "N" Alumno : asiste_a
+Horario "1" ||--|{ "N" Docente : asiste_a
 
 
 @enduml
