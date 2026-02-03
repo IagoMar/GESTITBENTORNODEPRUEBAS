@@ -1,0 +1,14 @@
+Sprint Retrospective - Sprint 2
+
+Qué ha ido Bien
+Basado en las necesidades del sprint anterior, hemos conseguido hacer un buen modelo entidad-relación con toda la información necesaria. El equipo ha demostrado capacidad para diseñar una estructura de base de datos coherente y completa.
+
+Qué hay que Mejorar
+Hemos trabajado bien, pero deberíamos tener más agilidad a la hora de definir nuestras tablas para no quedar atrasados. Es necesario optimizar el tiempo de toma de decisiones en las sesiones de trabajo conjunto.
+
+Qué he Aprendido
+Hemos aprendido que diseñar una BBDD es bastante más complicado de lo que hemos aprendido en clase, especialmente para un proyecto con cierta envergadura como este. El diseño de bases de datos requiere un análisis más profundo y consideraciones que van más allá de la teoría.
+
+Dificultades Encontradas
+- Continuidad entre sesiones: A la hora de cada clase estamos retomando el punto donde lo dejábamos. Solo tenemos 4 horas a la semana para desarrollar el modelo ER estando todos juntos, lo que dificulta mantener el contexto.
+- Representación de relaciones: Hemos encontrado dudas a la hora de representar correctamente las relaciones entre entidades en el modelo.
