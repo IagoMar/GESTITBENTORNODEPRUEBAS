@@ -1,8 +1,9 @@
 name: Sync Code to NotebookLM
+
 on:
   push:
-    branches: [ master ] # Se activa cada vez que subes algo a master
-    workflow_dispatch:
+    branches: [ master ]
+  workflow_dispatch: # <--- FÍJATE: Está alineado con 'push', no con 'branches'
 
 jobs:
   sync:
@@ -15,7 +16,7 @@ jobs:
         with: { node-version: '18' }
 
       - name: Package Code with Repomix
-        run: npx repomix --include "**/*.{js,ts,sql,json,md}" # Ajusta tus extensiones
+        run: npx repomix --include "**/*.{js,ts,sql,json,md}"
 
       - name: Install Google APIs
         run: npm install googleapis
