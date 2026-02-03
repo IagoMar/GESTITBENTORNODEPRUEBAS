@@ -38,7 +38,7 @@ Cada usuario accederá al sistema según su rol, garantizando la seguridad y con
 ## Funcionalidades principales
 
 ### Gestión de asistencia del alumnado
-- Visualización de los alumnos por grupo y asignatura.
+- Visualización de los alumnos por grupo y asignatura. 
 - Registro de faltas de asistencia por parte del profesorado.
 - Justificación y eliminación de faltas de forma sencilla.
 - Consulta de las faltas por parte del alumnado para su seguimiento personal.
