@@ -2,7 +2,7 @@
 
 ## Descripción del proyecto
 
-**GestITB2.0** es un proyecto desarrollado por estudiantes del **Institut Tecnològic de Barcelona** durante el curso **2025–2026**, cuyo objetivo es el rediseño completo de la herramienta interna de gestión académica actualmente en uso en el centro.
+**GestITB2.0** es un proyecto desarrollado por estudiantes del **Institut Tecnològic de Barcelona** durante el curso **2025–2026**, cuyo objetivo es el rediseño completo de la herramienta interna de gestión académica actualmente en uso en el centro. 
 
 El proyecto nace con la intención de mejorar de forma notable la experiencia de uso del sistema existente, dotándolo de un enfoque más **profesional, intuitivo, visual, útil y seguro**, tanto para el equipo docente como para el alumnado.
 
@@ -15,7 +15,7 @@ Aunque en su primera fase está pensado exclusivamente para el Institut Tecnolò
 - Iván Torres  
 - Saray Varela  
 - Iván Salamanca  
-- Iago Martínez  
+- Iago Martinez  
 
 ---
 
