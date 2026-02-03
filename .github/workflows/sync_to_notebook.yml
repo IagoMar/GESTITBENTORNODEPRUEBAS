@@ -1,7 +1,7 @@
 name: Sync Code to NotebookLM
 on:
   push:
-    branches: [ main ] # Se activa cada vez que subes algo a main
+    branches: [ master ] # Se activa cada vez que subes algo a master
 
 jobs:
   sync:
