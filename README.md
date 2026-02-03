@@ -11,7 +11,7 @@ Aunque en su primera fase está pensado exclusivamente para el Institut Tecnolò
 ---
 
 ## Equipo de desarrollo
-
+ 
 - Iván Torres  
 - Saray Varela  
 - Iván Salamanca  
