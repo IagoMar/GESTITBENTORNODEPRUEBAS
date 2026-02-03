@@ -2,6 +2,7 @@ name: Sync Code to NotebookLM
 on:
   push:
     branches: [ master ] # Se activa cada vez que subes algo a master
+    workflow_dispatch:
 
 jobs:
   sync:
