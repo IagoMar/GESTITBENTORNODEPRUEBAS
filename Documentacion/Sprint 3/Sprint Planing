@@ -1,0 +1,10 @@
+Sprint Planning – Sprint 3
+
+
+Durante el Sprint 3 se dará inicio al desarrollo técnico del proyecto GestITB. El equipo comenzará a trabajar con Dart y Flutter, con el objetivo de familiarizarse con el lenguaje, el framework y el entorno de desarrollo en Visual Studio Code, así como con el uso de GitHub para el control de versiones y el trabajo colaborativo.
+
+De forma paralela, en este sprint se cerrará definitivamente el esquema de la base de datos, partiendo del modelo entidad–relación definido en sprints anteriores. A partir de este esquema se crearán los scripts necesarios para dejar la base de datos completamente creada, incluyendo todas las entidades y sus relaciones, facilitando así el desarrollo posterior de la aplicación.
+
+Durante todo este proceso se irá generando documentación relacionada tanto con los scripts de creación de la base de datos como con el propio proceso de diseño y creación de la BBDD, con el objetivo de dejar constancia clara del trabajo realizado y facilitar su mantenimiento en el futuro.
+
+Al finalizar el Sprint 3 se espera que el equipo esté familiarizado con las tecnologías base del proyecto, tenga el entorno de desarrollo correctamente configurado y disponga de una base de datos creada mediante scripts y debidamente documentada.
