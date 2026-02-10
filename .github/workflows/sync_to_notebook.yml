@@ -1,28 +1,13 @@
-name: Sync Code to NotebookLM
-
-on:
-  push:
-    branches: [ master ]
-  workflow_dispatch: # <--- FÍJATE: Está alineado con 'push', no con 'branches'
-
-jobs:
-  sync:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-
-      - name: Install Node.js
-        uses: actions/setup-node@v3
-        with: { node-version: '18' }
-
-      - name: Package Code with Repomix
-        run: npx repomix --include "**/*.{js,ts,sql,json,md}"
-
-      - name: Install Google APIs
-        run: npm install googleapis
-
-      - name: Update Google Doc
-        env:
-          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-          GOOGLE_DOC_ID: ${{ secrets.GOOGLE_DOC_ID }}
-        run: node update_doc.js
+- name: Package Code with Repomix
+        run: |
+          # Forzamos la creación del archivo sin filtros para probar
+          npx repomix --output repomix-output.txt
+          
+          # Verificamos si el archivo se ha creado
+          if [ -f repomix-output.txt ]; then
+            echo "✅ Archivo repomix-output.txt creado con éxito."
+            ls -lh repomix-output.txt
+          else
+            echo "❌ ERROR: Repomix no ha generado el archivo."
+            exit 1
+          fi
