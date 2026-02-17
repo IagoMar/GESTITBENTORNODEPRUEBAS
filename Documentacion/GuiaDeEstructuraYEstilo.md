@@ -153,3 +153,28 @@ void main() {
   
   print('Prioridad: ${proximaTech.first}');
 }
+```
+
+
+### El Inspector (Análisis)
+
+Muestra una lista de todos los errores y avisos de estilo en la terminal:
+```bash
+dart analyze
+```
+
+ ### El Reparador Automático
+
+Arregla automáticamente el 80% de los avisos (añade const, cambia var por final, etc.):
+
+```Bash
+dart fix --apply
+```
+### El Limpiador de Formato
+Aplica las sangrías y espacios oficiales de Google a todo el proyecto:
+
+```Bash
+dart format .
+```
+
+## 🚨🚨🚨🚨 RECUERDA QUE NO SEGUIR LAS NORMAS QUE SE DECLARAN EN ESTE DOCUMENTO PUEDE TRAER ERRORES EN EL CODIGO, DADO QUE LAS REGLAS QUE SE PIDEN CUMPLIR ESTAN DEFINIDAS EN EL ARCHIVO ```analysis_options.yaml```

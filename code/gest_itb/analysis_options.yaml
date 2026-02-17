@@ -1,28 +1,44 @@
-# This file configures the analyzer, which statically analyzes Dart code to
-# check for errors, warnings, and lints.
-#
-# The issues identified by the analyzer are surfaced in the UI of Dart-enabled
-# IDEs (https://dart.dev/tools#ides-and-editors). The analyzer can also be
-# invoked from the command line by running `flutter analyze`.
-
-# The following line activates a set of recommended lints for Flutter apps,
-# packages, and plugins designed to encourage good coding practices.
-include: package:flutter_lints/flutter.yaml
+analyzer:
+  errors:
+    # Convertimos los prints en una advertencia (amarillo/azul), no un error bloqueante
+    avoid_print: warning 
+    
+    # Esto sí lo ponemos como error (rojo) porque rompe el rendimiento
+    prefer_const_constructors: error
+    
+    # Esto es solo un consejo de limpieza
+    unnecessary_this: info
 
 linter:
-  # The lint rules applied to this project can be customized in the
-  # section below to disable rules from the `package:flutter_lints/flutter.yaml`
-  # included above or to enable additional rules. A list of all available lints
-  # and their documentation is published at https://dart.dev/lints.
-  #
-  # Instead of disabling a lint rule for the entire project in the
-  # section below, it can also be suppressed for a single line of code
-  # or a specific dart file by using the `// ignore: name_of_lint` and
-  # `// ignore_for_file: name_of_lint` syntax on the line or in the file
-  # producing the lint.
   rules:
-    # avoid_print: false  # Uncomment to disable the `avoid_print` rule
-    # prefer_single_quotes: true  # Uncomment to enable the `prefer_single_quotes` rule
+   # REGLA 1: Obliga a poner siempre el tipo de dato que devuelve una función (void, String, int, etc.). 
+    # Evita que el equipo olvide documentar la salida de las funciones.
+    - always_declare_return_types
 
-# Additional information about this file can be found at
-# https://dart.dev/guides/language/analysis-options
+    # REGLA 1 (Cont.): Si un parámetro es nombrado y no tiene valor por defecto, obliga a usar @required o 'required'.
+    # Evita errores en tiempo de ejecución por olvidarse de pasar datos obligatorios.
+    - always_require_non_null_named_parameters
+
+    # REGLA 3: Si un Widget o Clase tiene un constructor 'const' y sus datos no cambian, obliga a usar 'const' al instanciarlo.
+    # Es la regla de oro para el rendimiento en Flutter: evita que el motor redibuje lo que es estático.
+    - prefer_const_constructors
+
+    # REGLA 2: Si una variable dentro de una función (local) no va a ser reasignada, obliga a usar 'final' en lugar de 'var'.
+    # Mejora la legibilidad y garantiza que los datos no muten por error durante la ejecución del método.
+    - prefer_final_locals
+
+    # BUENAS PRÁCTICAS: Prohíbe el uso de 'print()' en el código final. 
+    # Los prints consumen recursos en producción y ensucian la consola. Se deben usar loggers profesionales.
+    - avoid_print
+
+    # LEGIBILIDAD: Prefiere escribir 'miLista.isNotEmpty' antes que '!miLista.isEmpty'.
+    # El código se lee mucho más natural (como lenguaje humano) y es menos propenso a errores lógicos.
+    - prefer_is_not_empty
+
+    # CONVENCIÓN: Obliga a que las clases se escriban en UpperCamelCase (ej: EstudianteDam) y no con guiones o minúsculas.
+    # Mantiene el proyecto con el estándar oficial de Google/Dart.
+    - camel_case_types
+
+    # LIMPIEZA: Prohíbe usar 'this.propiedad' cuando no es necesario para diferenciar de un parámetro.
+    # Evita el ruido visual. Solo se permite cuando hay una colisión de nombres (como en los constructores).
+    - unnecessary_this
