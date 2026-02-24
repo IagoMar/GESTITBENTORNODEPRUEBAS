@@ -105,7 +105,7 @@ CREATE TABLE asistencia (
 );
 
 CREATE TABLE falta (
-    id_falta SERIAL PRIMARY KEY,
+    id SERIAL PRIMARY KEY,
     fecha DATE,
     justificacion TEXT,
     id_asistencia INT NOT NULL,
