@@ -1,0 +1,1 @@
+// Funciones de ayuda y validadores.
