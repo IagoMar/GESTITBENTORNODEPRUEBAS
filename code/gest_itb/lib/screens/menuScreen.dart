@@ -1,0 +1,83 @@
+import 'package:flutter/material.dart';
+import '../models/Usuario';
+
+class MenuScreen extends StatelessWidget {
+  final Usuario usuario;
+
+  const MenuScreen({Key? key, required this.usuario}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Menú Principal'), centerTitle: true),
+      body: ListView(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24.0),
+        children: [
+          // show a greeting using the passed usuario
+          Text(
+            'Bienvenido, ${usuario.nombre}',
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
+          if (!usuario.esProfesor) ...{
+            const SizedBox(height: 24),
+            _buildMenuButton(
+              context,
+              'Ver Faltas',
+              Icons.home,
+              () => ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Opción 1 seleccionada')),
+              ),
+            ),
+          },
+          if (usuario.esProfesor) ...{
+            const SizedBox(height: 12),
+            _buildMenuButton(
+              context,
+              'Pasar Asistencia',
+              Icons.checklist_sharp,
+              () => ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Opción 2 seleccionada')),
+              ),
+            ),
+          },
+
+          const SizedBox(height: 12),
+          _buildMenuButton(
+            context,
+            'Información Personal',
+            Icons.info,
+            () => ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Opción 3 seleccionada')),
+            ),
+          ),
+          const SizedBox(height: 12),
+          _buildMenuButton(
+            context,
+            'Opción 4',
+            Icons.logout,
+            () => ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Opción 4 seleccionada')),
+            ),
+          ), 
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMenuButton(
+    BuildContext context,
+    String title,
+    IconData icon,
+    VoidCallback onPressed,
+  ) {
+    return ElevatedButton.icon(
+      onPressed: onPressed,
+      icon: Icon(icon),
+      label: Text(title),
+      style: ElevatedButton.styleFrom(
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        textStyle: const TextStyle(fontSize: 16),
+      ),
+    );
+  }
+}
