@@ -9,10 +9,10 @@ Cada funcionalidad (ej. `attendance`, `ra_tracking`, `auth`) debe replicar la si
 ```text
 feature_name/
  ├── models/          # Entidades de datos específicas de la función
- ├── view_models/     # Lógica de negocio y gestión de estado
+ ├── viewModels/     # Lógica de negocio y gestión de estado
  └── views/           # Interfaz de usuario (Screens y Widgets)
       ├── screens/    # Páginas completas (Vistas de Docente/Alumno)
-      └── widgets/    # Componentes exclusivos de esta funcionalidad
+      └── widgets/    # Componentes exclusivos de esta funcionalidad *OPCIONAL*
 ```
 
 ---
