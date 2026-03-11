@@ -1,0 +1,35 @@
+import 'package:flutter/material.dart';
+import 'package:gest_itb/core/sharedModels/Usuario';
+import 'package:gest_itb/features/menu/views/menuScreen.dart';
+import 'package:gest_itb/features/student/views/screens/studentView.dart';
+import 'package:gest_itb/core/routing/Routes';
+
+class AppRouter {
+
+  static Route generateRoute(RouteSettings settings) {
+
+    switch (settings.name) {
+
+      case AppRoutes.menu:
+        final usuario = settings.arguments as Usuario;
+        return MaterialPageRoute(
+          builder: (_) => MenuScreen(usuario: usuario),
+        );
+
+      case AppRoutes.student:
+        final usuario = settings.arguments as Usuario;
+        return MaterialPageRoute(
+          builder: (_) => StudentView(usuario: usuario),
+        );
+
+      default:
+        return MaterialPageRoute(
+          builder: (_) => const Scaffold(
+            body: Center(
+              child: Text("Ruta no encontrada"),
+            ),
+          ),
+        );
+    }
+  }
+}
