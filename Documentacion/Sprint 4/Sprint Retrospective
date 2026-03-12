@@ -1,0 +1,19 @@
+Sprint Retrospective – Sprint 3
+
+Qué ha ido Bien
+Durante este sprint hemos iniciado la fase técnica del proyecto y hemos comenzado a trabajar con Flutter y Dart, logrando una primera familiarización con el lenguaje y el framework.
+También hemos avanzado en la preparación y cierre definitivo del esquema de la base de datos, generando los scripts necesarios y documentando todo el proceso.
+El equipo ha demostrado organización y capacidad para dividir tareas y adaptarse a nuevas tecnologías.
+
+Qué hay que Mejorar
+Debemos gestionar mejor el tiempo entre aprendizaje de nuevas tecnologías y desarrollo real, ya que la curva de aprendizaje de Flutter y Dart puede ralentizar el avance práctico del proyecto.
+También sería conveniente mejorar la coordinación cuando el equipo no está completo para evitar retrasos y pérdidas de contexto.
+
+Qué he Aprendido
+Hemos aprendido que configurar correctamente el entorno de desarrollo y familiarizarse con un nuevo framework es clave antes de empezar a desarrollar funcionalidades complejas.
+Además, se ha reforzado la importancia de documentar todo el proceso técnico, especialmente la creación de la base de datos mediante scripts, para facilitar el mantenimiento futuro.
+
+Dificultades Encontradas
+•	Curva de aprendizaje: La falta de experiencia con Flutter y Dart ha ralentizado el progreso inicial.
+•	Coordinación del equipo: La ausencia de algunos miembros en ciertas sesiones ha dificultado la planificación conjunta y la toma de decisiones técnicas.
+•	Balance aprendizaje–avance: Combinar la formación con el desarrollo práctico ha generado que el progreso en tareas concretas sea más lento de lo esperado.
