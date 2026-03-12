@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:gest_itb/core/routing/appRouter.dart';
 import 'package:gest_itb/features/auth/views/screens/loginView.dart';
 import 'package:gest_itb/core/routing/Routes';
 import './core/sharedModels/Usuario';
 import 'package:gest_itb/core/theme/app_colors.dart';
+
 void main() {
   runApp(const MyApp());
 }
@@ -13,8 +15,13 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Fluedsr Demo',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: const Color.fromARGB(255, 255, 255, 255))),
+      title: 'Gest ITB',
+      theme: ThemeData(
+        colorScheme: .fromSeed(
+          seedColor: const Color.fromARGB(255, 255, 255, 255),
+        ),
+      ),
+      onGenerateRoute: AppRouter.generateRoute,
       home: const LoginScreen(),
     );
   }

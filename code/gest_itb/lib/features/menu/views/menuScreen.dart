@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gest_itb/core/sharedModels/Usuario';
-import 'package:gest_itb/features/student/views/screens/studentView.dart';
+import 'package:gest_itb/features/studentAttendance/views/screens/studentAttendanceScreen.dart';
 
 class MenuScreen extends StatelessWidget {
   final Usuario usuario;
@@ -29,7 +29,7 @@ class MenuScreen extends StatelessWidget {
               Icons.home,
               () => Navigator.of(context).push(
                   MaterialPageRoute(
-                    builder: (_) => Studentview(usuario: usuario),
+                    builder: (_) => StudentAtendenceView(usuario: usuario),
                   ),
                 ),
             ),
