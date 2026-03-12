@@ -1,22 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:gest_itb/core/sharedModels/Usuario';
 import 'package:gest_itb/core/sharedModels/absence.dart';
 import '../../viewModels/attendanceViewerVM.dart';
 import 'absenceDetailScreen.dart';
 
 class AttendanceViewerScreen extends StatelessWidget {
-  final AttendanceViewerVM viewModel;
+  final Usuario usuario;
 
   // 📏 Regla 3: Constructor const con parámetros nombrados
-  const AttendanceViewerScreen({
-    Key? key,
-    required this.viewModel,
-  }) : super(key: key);
+   AttendanceViewerScreen({super.key, required this.usuario});
 
   // 📏 Regla 2 y 5: Constantes de compilación y Tipado de listas
   static const List<String> _mesesNombres = [
     'Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun',
     'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'
+
+
   ];
+
+  final AttendanceViewerVM viewModel = AttendanceViewerVM(todasLasFaltas: <Absence>[]);
 
   @override
   Widget build(BuildContext context) {
