@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gest_itb/features/auth/views/screens/loginView.dart';
 import 'package:gest_itb/core/routing/Routes';
+import 'package:gest_itb/features/studentAttendance/views/screens/studentAttendanceScreen.dart';
 import './core/sharedModels/Usuario';
 import 'package:gest_itb/core/theme/app_colors.dart';
 void main() {
@@ -15,7 +16,13 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Fluedsr Demo',
       theme: ThemeData(colorScheme: .fromSeed(seedColor: const Color.fromARGB(255, 255, 255, 255))),
-      home: const LoginScreen(),
+      //home: const LoginScreen(),
+      home: AttendanceScreen(usuario: Usuario(
+        id: 1,
+        nombre: 'Saray Varela',
+        email: 'saray.varela@example.com',
+        password: 'password123',
+      )),
     );
   }
 }
