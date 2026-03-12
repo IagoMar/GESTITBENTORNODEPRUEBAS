@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:gest_itb/core/routing/appRouter.dart';
 import 'package:gest_itb/features/auth/views/screens/loginView.dart';
-
+import 'package:gest_itb/core/routing/Routes';
+import 'package:gest_itb/features/studentAttendance/views/screens/studentAttendanceScreen.dart';
+import './core/sharedModels/Usuario';
+import 'package:gest_itb/core/theme/app_colors.dart';
 
 void main() {
   runApp(const MyApp());
