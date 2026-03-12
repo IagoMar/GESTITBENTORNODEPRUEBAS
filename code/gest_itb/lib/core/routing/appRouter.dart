@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gest_itb/features/auth/views/screens/loginView.dart';
 import 'package:gest_itb/core/sharedModels/Usuario';
 import 'package:gest_itb/features/menu/views/menuScreen.dart';
 import 'package:gest_itb/features/studentAttendance/views/screens/studentAttendanceScreen.dart';
@@ -10,6 +11,11 @@ class AppRouter {
 
     switch (settings.name) {
 
+      case AppRoutes.login:
+        return MaterialPageRoute(
+          builder: (_) => const LoginScreen(),
+        );
+
       case AppRoutes.menu:
         final usuario = settings.arguments as Usuario;
         return MaterialPageRoute(
@@ -19,7 +25,7 @@ class AppRouter {
       case AppRoutes.student:
         final usuario = settings.arguments as Usuario;
         return MaterialPageRoute(
-          builder: (_) => AttendanceScreen(usuario: usuario),
+          builder: (_) => StudentAtendenceView(usuario: usuario),
         );
 
       default:

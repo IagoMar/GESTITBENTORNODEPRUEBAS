@@ -29,7 +29,7 @@ class MenuScreen extends StatelessWidget {
               Icons.home,
               () => Navigator.of(context).push(
                   MaterialPageRoute(
-                    builder: (_) => AttendanceScreen(usuario: usuario),
+                    builder: (_) => StudentAtendenceView(usuario: usuario),
                   ),
                 ),
             ),

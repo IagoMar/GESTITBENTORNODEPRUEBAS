@@ -2,7 +2,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:gest_itb/core/constants/app.assets.dart';
+import 'package:gest_itb/core/routing/Routes';
 import 'package:gest_itb/core/theme/app_colors.dart';
+import 'package:gest_itb/core/routing/appRouter.dart';
+import 'package:gest_itb/features/auth/viewModels/loginViewModel.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -12,8 +15,16 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  final TextEditingController _userController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+
   @override
-  @override
+  void dispose() {
+    _userController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
   Widget build(BuildContext context) {
     // 1. Scaffold (Sin const porque el estado cambiará al escribir)
     return Scaffold(
@@ -53,7 +64,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
                     // -- INPUT USUARIO --
                     TextFormField(
-                      // controller: _userController,
+                      controller:
+                          _userController, // Controlador para obtener el texto ingresado
                       style: const TextStyle(
                         fontSize: 16,
                       ), // Texto de entrada un poco más claro
@@ -98,7 +110,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
                     // -- INPUT CONTRASEÑA --
                     TextFormField(
-                      // controller: _passwordController,
+                      controller:
+                          _passwordController, // Controlador para obtener el texto ingresado
                       obscureText: true,
                       style: const TextStyle(fontSize: 16),
                       decoration: InputDecoration(
@@ -144,14 +157,32 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     const SizedBox(height: 24.0),
                     SizedBox(
-                      
-                      
                       width: double.infinity,
                       height:
                           55.0, // Un poco más alto para que sea más fácil de pulsar
                       child: ElevatedButton(
                         onPressed: () {
-                          // Lógica del ViewModel
+                          try {
+                            // Extraemos los valores de los TextEditingController
+                            final username = _userController.text;
+                            final password = _passwordController.text;
+
+                            // Creamos el usuario desde el ViewModel
+                            final usuario = Loginviewmodel().createUser(
+                              username,
+                              password,
+                            );
+
+                            // Navegamos a la pantalla menú usando AppRouter
+                            Navigator.of(
+                              context,
+                            ).pushNamed(AppRoutes.menu, arguments: usuario);
+                          } catch (e) {
+                            // Mostrar error si está vacío
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text(e.toString())),
+                            );
+                          }
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors
@@ -172,8 +203,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
-                            letterSpacing:
-                                1.1,
+                            letterSpacing: 1.1,
                           ),
                         ),
                       ),
