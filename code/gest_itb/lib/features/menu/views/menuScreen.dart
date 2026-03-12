@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gest_itb/core/sharedModels/Usuario';
+import 'package:gest_itb/features/attendanceViewer/views/screens/attendanceViewerScreen.dart';
 import 'package:gest_itb/features/studentAttendance/views/screens/studentAttendanceScreen.dart';
 
 class MenuScreen extends StatelessWidget {
@@ -28,10 +29,10 @@ class MenuScreen extends StatelessWidget {
               'Ver Faltas',
               Icons.home,
               () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => AttendanceScreen(usuario: usuario),
-                  ),
+                MaterialPageRoute(
+                  builder: (_) => AttendanceViewerScreen(usuario: usuario),
                 ),
+              ),
             ),
           },
           if (usuario.esProfesor) ...{
@@ -39,9 +40,12 @@ class MenuScreen extends StatelessWidget {
             _buildMenuButton(
               context,
               'Pasar Asistencia',
-              Icons.checklist_sharp,
-              () => ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Opción 2 seleccionada')),
+              Icons.home,
+              () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  // Solo paso el usuario, la pantalla se encarga de su propio ViewModel
+                  builder: (_) => AttendanceScreen(usuario: usuario),
+                ),
               ),
             ),
           },
@@ -63,7 +67,7 @@ class MenuScreen extends StatelessWidget {
             () => ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(content: Text('Opción 4 seleccionada')),
             ),
-          ), 
+          ),
         ],
       ),
     );
