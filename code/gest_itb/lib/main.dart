@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:gest_itb/core/routing/Routes';
 import './core/sharedModels/Usuario';
-import './features/menu/views/menuScreen.dart';
 import 'package:gest_itb/core/theme/app_colors.dart';
 
 void main() {
@@ -102,10 +102,9 @@ Usuario usuario = Usuario(nombre: 'Iván', email: 'ivan.salamanca.7e6@itb.cat', 
             const SizedBox(height: 24),
             ElevatedButton(
               onPressed: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => MenuScreen(usuario: usuario),
-                  ),
+                Navigator.of(context).pushNamed(
+                  AppRoutes.menu,
+                  arguments: usuario,
                 );
               },
               child: const Text('Abrir menú'),
