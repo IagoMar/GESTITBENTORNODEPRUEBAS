@@ -174,9 +174,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             );
 
                             // Navegamos a la pantalla menú usando AppRouter
-                            Navigator.of(
-                              context,
-                            ).pushNamed(AppRoutes.menu, arguments: usuario);
+                            Navigator.of(context,).pushNamed(AppRoutes.menu, arguments: usuario);
                           } catch (e) {
                             // Mostrar error si está vacío
                             ScaffoldMessenger.of(context).showSnackBar(

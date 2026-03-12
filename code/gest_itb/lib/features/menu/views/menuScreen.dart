@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:gest_itb/core/routing/Routes';
 import 'package:gest_itb/core/sharedModels/Usuario';
+import 'package:gest_itb/features/attendanceViewer/views/screens/attendanceViewerScreen.dart';
 import 'package:gest_itb/features/studentAttendance/views/screens/studentAttendanceScreen.dart';
 
 class MenuScreen extends StatelessWidget {
@@ -27,11 +29,7 @@ class MenuScreen extends StatelessWidget {
               context,
               'Ver Faltas',
               Icons.home,
-              () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => StudentAtendenceView(usuario: usuario),
-                  ),
-                ),
+              () => Navigator.of(context).pushNamed(AppRoutes.student, arguments: usuario),
             ),
           },
           if (usuario.esProfesor) ...{
@@ -40,9 +38,7 @@ class MenuScreen extends StatelessWidget {
               context,
               'Pasar Asistencia',
               Icons.checklist_sharp,
-              () => ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Opción 2 seleccionada')),
-              ),
+              () => Navigator.of(context).pushNamed(AppRoutes.teacher, arguments: usuario),
             ),
           },
 
