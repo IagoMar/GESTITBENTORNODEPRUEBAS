@@ -15,7 +15,7 @@ class AppRouter {
           builder: (_) => const LoginScreen(),
         );
 
-      case AppRoutes.teacher:
+      case AppRoutes.menu:
         final usuario = settings.arguments as Usuario;
         return MaterialPageRoute(
           builder: (_) => MenuScreen(usuario: usuario),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:gest_itb/core/routing/Routes';
 import 'package:gest_itb/core/sharedModels/Usuario';
 import 'package:gest_itb/features/attendanceViewer/views/screens/attendanceViewerScreen.dart';
+import 'package:gest_itb/features/attendanceViewer/views/screens/attendanceViewerScreen.dart';
 import 'package:gest_itb/features/studentAttendance/views/screens/studentAttendanceScreen.dart';
 
 class MenuScreen extends StatelessWidget {
@@ -54,12 +55,10 @@ class MenuScreen extends StatelessWidget {
           const SizedBox(height: 12),
           _buildMenuButton(
             context,
-            'Opción 4',
+            'Exit',
             Icons.logout,
-            () => ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Opción 4 seleccionada')),
-            ),
-          ), 
+            () => Navigator.of(context).pushNamed(AppRoutes.login),
+          ),
         ],
       ),
     );
