@@ -1,3 +1,5 @@
+import 'package:gest_itb/core/sharedModels/absence.dart';
+
 // Clase usuario 
 class Usuario {
   final int id; 
@@ -6,11 +8,14 @@ class Usuario {
   final String password; // en un caso real, no almacenarías la contraseña en texto plano
   final bool esProfesor;  
 
+  final List<Absence> faltas;
+
   Usuario({
     required this.id,
     required this.nombre,
     required this.email,
     required this.password,
+    this.faltas = const [],
   }) : esProfesor = checkProfesor(email);
   
   // Getters & Setters
@@ -19,8 +24,7 @@ class Usuario {
   String getPassword() {return password;}
   bool getEsProfesor() {return esProfesor;}
   
-  /* 
-  // ejemplo de método de fábrica para crear desde un mapa JSON
+  /* // ejemplo de método de fábrica para crear desde un mapa JSON
   factory Usuario.fromJson(Map<String, dynamic> json) {
     return Usuario(
       id: json['id'] as String,

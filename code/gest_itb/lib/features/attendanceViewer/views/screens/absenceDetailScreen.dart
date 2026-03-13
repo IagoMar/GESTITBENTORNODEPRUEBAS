@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:gest_itb/core/sharedModels/absence.dart';
-// Si tu modelo sigue llamándose Falta dentro del archivo absence.dart, 
-// cambia "Absence" por "Falta" en el código de abajo.
 
 class AbsenceDetailScreen extends StatelessWidget {
   final Absence absence;
 
-  const AbsenceDetailScreen({Key? key, required this.absence}) : super(key: key);
+  const AbsenceDetailScreen({super.key, required this.absence});
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +20,6 @@ class AbsenceDetailScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // --- CABECERA DE ESTADO ---
             Center(
               child: Column(
                 children: [
@@ -45,7 +42,6 @@ class AbsenceDetailScreen extends StatelessWidget {
             ),
             const SizedBox(height: 32),
 
-            // --- TARJETA DE DETALLES ---
             Card(
               elevation: 3,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -54,21 +50,28 @@ class AbsenceDetailScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _construirFilaDetalle(Icons.book, 'Asignatura', absence.asignatura),
-                    const Divider(),
-                    // ¡NUEVO! Aquí mostramos el RA al que pertenece la falta
                     _construirFilaDetalle(
-                      Icons.flag, 
-                      'Resultado de Aprendizaje (RA)', 
-                      'RA ${absence.ra.numero}: ${absence.ra.descripcion}'
+                      icono: Icons.book, 
+                      titulo: 'Asignatura', 
+                      valor: absence.asignatura,
                     ),
                     const Divider(),
-                    _construirFilaDetalle(Icons.calendar_today, 'Fecha', fechaFormateada),
+                    _construirFilaDetalle(
+                      icono: Icons.flag, 
+                      titulo: 'Resultado de Aprendizaje (RA)', 
+                      valor: 'RA ${absence.ra.numero}: ${absence.ra.descripcion}',
+                    ),
                     const Divider(),
                     _construirFilaDetalle(
-                      Icons.comment, 
-                      'Observaciones', 
-                      (absence.observaciones != null && absence.observaciones!.isNotEmpty) 
+                      icono: Icons.calendar_today, 
+                      titulo: 'Fecha', 
+                      valor: fechaFormateada,
+                    ),
+                    const Divider(),
+                    _construirFilaDetalle(
+                      icono: Icons.comment, 
+                      titulo: 'Observaciones', 
+                      valor: (absence.observaciones != null && absence.observaciones!.isNotEmpty) 
                           ? absence.observaciones! 
                           : 'No hay observaciones registradas.',
                     ),
@@ -79,7 +82,6 @@ class AbsenceDetailScreen extends StatelessWidget {
             
             const Spacer(),
 
-            // --- BOTÓN DE JUSTIFICAR ---
             if (!absence.justificada)
               SizedBox(
                 width: double.infinity, 
@@ -104,8 +106,11 @@ class AbsenceDetailScreen extends StatelessWidget {
     );
   }
 
-  // Widget auxiliar para las filas
-  Widget _construirFilaDetalle(IconData icono, String titulo, String valor) {
+  Widget _construirFilaDetalle({
+    required IconData icono, 
+    required String titulo, 
+    required String valor,
+  }) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Row(

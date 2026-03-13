@@ -4,28 +4,40 @@ import 'package:gest_itb/core/sharedModels/absence.dart';
 import '../../viewModels/attendanceViewerVM.dart';
 import 'absenceDetailScreen.dart';
 
-class AttendanceViewerScreen extends StatelessWidget {
+class AttendanceViewerScreen extends StatefulWidget {
   final Usuario usuario;
 
-  // 📏 Regla 3: Constructor const con parámetros nombrados
-   AttendanceViewerScreen({super.key, required this.usuario});
+  const AttendanceViewerScreen({super.key, required this.usuario});
 
-  // 📏 Regla 2 y 5: Constantes de compilación y Tipado de listas
+  @override
+  State<AttendanceViewerScreen> createState() => _AttendanceViewerScreenState();
+}
+
+class _AttendanceViewerScreenState extends State<AttendanceViewerScreen> {
   static const List<String> _mesesNombres = [
     'Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun',
     'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'
-
-
   ];
 
-  final AttendanceViewerVM viewModel = AttendanceViewerVM(todasLasFaltas: <Absence>[]);
+  late final AttendanceViewerVM viewModel;
+
+  @override
+  void initState() {
+    super.initState();
+    viewModel = AttendanceViewerVM(todasLasFaltas: widget.usuario.faltas);
+  }
+
+  @override
+  void dispose() {
+    viewModel.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: viewModel,
       builder: (context, _) {
-        // 📏 Regla 2: final para evitar reasignaciones
         final faltas = viewModel.faltasFiltradas;
         final conteo = viewModel.conteoPorAsignatura;
 
@@ -39,11 +51,9 @@ class AttendanceViewerScreen extends StatelessWidget {
               _buildFiltros(),
               const Divider(height: 1),
               if (conteo.isNotEmpty) ...[
-                // 📏 Regla 1: Llamada a función con parámetro nombrado
                 _buildRecuento(conteo: conteo),
                 const Divider(height: 1),
               ],
-              // 📏 Regla 1: Llamada a función con parámetros nombrados
               _buildLista(context: context, faltas: faltas),
             ],
           ),
@@ -63,12 +73,10 @@ class AttendanceViewerScreen extends StatelessWidget {
             value: viewModel.asignaturaSel,
             items: [
               const DropdownMenuItem(value: null, child: Text('Todas las asignaturas')),
-              // 📏 Regla 5: Spread operator (...)
               ...viewModel.asignaturasDisponibles.map(
                 (a) => DropdownMenuItem(value: a, child: Text(a, overflow: TextOverflow.ellipsis)),
               ),
             ],
-            // 📏 Regla 1: Enviar valor usando el parámetro nombrado de la función
             onChanged: (valor) => viewModel.actualizarAsignatura(valor: valor),
           ),
           Row(
@@ -98,7 +106,6 @@ class AttendanceViewerScreen extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                   value: viewModel.soloSinJustificar,
-                  // 📏 Regla 4: Uso de ?? para asignar false si el valor es null (sin usar !)
                   onChanged: (valor) => viewModel.toggleSoloSinJustificar(valor: valor ?? false),
                 ),
               ),
@@ -109,7 +116,6 @@ class AttendanceViewerScreen extends StatelessWidget {
     );
   }
 
-  // 📏 Regla 1: Función auxiliar con parámetro nombrado y tipado explícito
   Widget _buildRecuento({required Map<String, int> conteo}) {
     return Container(
       width: double.infinity,
@@ -139,7 +145,6 @@ class AttendanceViewerScreen extends StatelessWidget {
     );
   }
 
-  // 📏 Regla 1: Función auxiliar con múltiples parámetros nombrados obligatorios
   Widget _buildLista({
     required BuildContext context,
     required List<Absence> faltas,
@@ -157,7 +162,6 @@ class AttendanceViewerScreen extends StatelessWidget {
         padding: const EdgeInsets.all(8.0),
         itemCount: faltas.length,
         itemBuilder: (context, i) {
-          // 📏 Regla 2: Variables final
           final f = faltas[i];
           final fechaFormateada = '${f.fecha.day}/${f.fecha.month}/${f.fecha.year}';
 
@@ -177,7 +181,6 @@ class AttendanceViewerScreen extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    // Asumo que AbsenceDetailScreen también cumple la Regla 3 de named parameters
                     builder: (_) => AbsenceDetailScreen(absence: f),
                   ),
                 );
