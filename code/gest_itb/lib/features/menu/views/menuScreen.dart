@@ -62,7 +62,7 @@ class MenuScreen extends StatelessWidget {
           const SizedBox(height: 12),
           _buildMenuButton(
             context,
-            'Opción 4',
+            'Exit',
             Icons.logout,
             () => ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(content: Text('Opción 4 seleccionada')),

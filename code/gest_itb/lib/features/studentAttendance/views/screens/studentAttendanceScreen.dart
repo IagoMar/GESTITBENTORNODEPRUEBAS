@@ -1,5 +1,6 @@
 // vista de profesor para controlar las faltas de los alumnos
 import 'package:flutter/material.dart';
+import 'package:gest_itb/features/studentAttendance/views/screens/studentAttendanceListScreen.dart';
 import 'package:provider/provider.dart';
 import 'package:gest_itb/core/sharedModels/Usuario';
 import 'package:gest_itb/features/studentAttendance/viewModels/studentAttendanceVM.dart';
@@ -17,7 +18,7 @@ class AttendanceScreen extends StatelessWidget {
     return ChangeNotifierProvider(
       create: (_) => StudentAttendanceVM()..cargarDatosDocente(usuario),
       child: Scaffold(
-        appBar: AppBar(title: const Text('Asistencia Docente')),
+        appBar: AppBar(title: const Text('Pasar Asistencia')),
         // 2. Usamos Consumer para escuchar los cambios del ViewModel
         body: Consumer<StudentAttendanceVM>(
           builder: (context, vm, child) {
@@ -44,18 +45,28 @@ class AttendanceScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 20),
 
-                // Mapeo de asignaturas manteniendo tu lógica de Card/ListTile
+                // Mapeo de asignaturas manteniendo la lógica de Card/ListTile
                 ...vm.teacher!.asignaturas.asMap().entries.map((entry) {
                   var clase = entry.value;
                   return Card(
                     child: ListTile(
                       title: Text(clase.nombre),
-                      // Descomenta esto cuando el modelo Asignatura tenga grupo y alumnos
-                      // subtitle: Text("${clase.grupo} - ${clase.alumnos.length} alumnos"),
+                      subtitle: Text(
+                        "${clase.grupo} - ${clase.alumnos.length} alumnos",
+                      ),
                       trailing: const Icon(Icons.arrow_forward),
                       onTap: () {
-                        // Acción para pasar lista
-                        print("Seleccionada: ${clase.nombre}");
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => ChangeNotifierProvider.value(
+                              value: Provider.of<StudentAttendanceVM>(
+                                context,
+                                listen: false,
+                              ),
+                              child: StudentListScreen(asignatura: clase),
+                            ),
+                          ),
+                        );
                       },
                     ),
                   );
