@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:gest_itb/core/routing/Routes';
 import 'package:gest_itb/core/sharedModels/Usuario';
+import 'package:gest_itb/features/attendanceViewer/views/screens/attendanceViewerScreen.dart';
 import 'package:gest_itb/features/attendanceViewer/views/screens/attendanceViewerScreen.dart';
 import 'package:gest_itb/features/studentAttendance/views/screens/studentAttendanceScreen.dart';
 
@@ -28,11 +30,7 @@ class MenuScreen extends StatelessWidget {
               context,
               'Ver Faltas',
               Icons.home,
-              () => Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => AttendanceViewerScreen(usuario: usuario),
-                ),
-              ),
+              () => Navigator.of(context).pushNamed(AppRoutes.student, arguments: usuario),
             ),
           },
           if (usuario.esProfesor) ...{
@@ -40,13 +38,8 @@ class MenuScreen extends StatelessWidget {
             _buildMenuButton(
               context,
               'Pasar Asistencia',
-              Icons.home,
-              () => Navigator.of(context).push(
-                MaterialPageRoute(
-                  // Solo paso el usuario, la pantalla se encarga de su propio ViewModel
-                  builder: (_) => AttendanceScreen(usuario: usuario),
-                ),
-              ),
+              Icons.checklist_sharp,
+              () => Navigator.of(context).pushNamed(AppRoutes.teacher, arguments: usuario),
             ),
           },
 
@@ -64,9 +57,7 @@ class MenuScreen extends StatelessWidget {
             context,
             'Exit',
             Icons.logout,
-            () => ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Opción 4 seleccionada')),
-            ),
+            () => Navigator.of(context).pushNamed(AppRoutes.login),
           ),
         ],
       ),

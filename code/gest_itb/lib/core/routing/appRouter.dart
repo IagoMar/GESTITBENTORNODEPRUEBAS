@@ -4,14 +4,12 @@ import 'package:gest_itb/features/auth/views/screens/loginView.dart';
 import 'package:gest_itb/core/sharedModels/Usuario';
 import 'package:gest_itb/features/menu/views/menuScreen.dart';
 import 'package:gest_itb/features/studentAttendance/views/screens/studentAttendanceScreen.dart';
+import 'package:gest_itb/features/attendanceViewer/views/screens/attendanceViewerScreen.dart';
 import 'package:gest_itb/core/routing/Routes';
 
 class AppRouter {
-
   static Route generateRoute(RouteSettings settings) {
-
     switch (settings.name) {
-
       case AppRoutes.login:
         return MaterialPageRoute(
           builder: (_) => const LoginScreen(),
@@ -37,11 +35,8 @@ class AppRouter {
 
       default:
         return MaterialPageRoute(
-          builder: (_) => const Scaffold(
-            body: Center(
-              child: Text("Ruta no encontrada"),
-            ),
-          ),
+          builder: (_) =>
+              const Scaffold(body: Center(child: Text("Ruta no encontrada"))),
         );
     }
   }

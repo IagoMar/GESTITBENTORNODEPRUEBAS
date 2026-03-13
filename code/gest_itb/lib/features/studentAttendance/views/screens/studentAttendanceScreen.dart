@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:gest_itb/features/studentAttendance/views/screens/studentAttendanceListScreen.dart';
 import 'package:provider/provider.dart';
 import 'package:gest_itb/core/sharedModels/Usuario';
+import 'package:provider/provider.dart';
 import 'package:gest_itb/features/studentAttendance/viewModels/studentAttendanceVM.dart';
 import 'package:gest_itb/core/sharedWidgets/info_card.dart';
 
@@ -11,6 +12,7 @@ class AttendanceScreen extends StatelessWidget {
 
   const AttendanceScreen({Key? key, required this.usuario}) : super(key: key);
 
+  // view model
   @override
   Widget build(BuildContext context) {
     // 1. Inyectamos el Provider justo al entrar en la pantalla
