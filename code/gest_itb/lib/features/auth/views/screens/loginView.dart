@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:gest_itb/core/constants/app.assets.dart';
 import 'package:gest_itb/core/routing/Routes';
 import 'package:gest_itb/core/theme/app_colors.dart';
-import 'package:gest_itb/core/routing/appRouter.dart';
 import 'package:gest_itb/features/auth/viewModels/loginViewModel.dart';
 
 class LoginScreen extends StatefulWidget {
