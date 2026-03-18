@@ -1,30 +1,39 @@
 import 'package:flutter/material.dart';
-import 'package:gest_itb/core/sharedModels/Usuario';
-import 'package:gest_itb/core/utils/utils.dart';
+import 'package:gest_itb/services/auth_service.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class Loginviewmodel extends ChangeNotifier {
-  // Variables privadas Encapsuladas
-  bool _isLoading = false;
-  String? _errorMessage;
+final AuthService _authService = AuthService();  
 
-  Usuario createUser(String username, String password) {
-    _isLoading = true;
+  bool _isLoading = false;
+  bool get isLoading => _isLoading;
+
+  String? _errorMessage;
+  String? get errorMessage => _errorMessage;
+
+  void _setLoading(bool value) {
+    _isLoading = value;
     notifyListeners();
-    String name = "";
-    if (username.isNotEmpty && password.isNotEmpty) {
-      name = username.split('.').first; // Extrae el nombre antes del '.'
-      name = name.capitalize(); // Capitaliza el nombre
-      // Simulación de creación de usuario
-      return Usuario(
-        id: 0,
-        nombre: name,
-        email: username,
-        password: password,
-      ); // Aquí se podría agregar lógica para determinar si es profesor o no
-    } else {
-      _errorMessage = "Usuario o contraseña vacíos";
-      notifyListeners();
-      throw Exception(_errorMessage);
+  }
+
+  // Función para llamar desde el botón de "Entrar"
+  Future<bool> login(String email, String password) async {
+    _setLoading(true);
+    _errorMessage = null;
+
+    try {
+      await _authService.signInWithEmail(email, password);
+      _setLoading(false);
+      return true; // Login exitoso
+    } on AuthException catch (e) {
+      // Errores específicos de Supabase (ej. contraseña incorrecta)
+      _errorMessage = e.message; 
+    } catch (e) {
+      // Cualquier otro error
+      _errorMessage = 'Error inesperado: $e';
     }
+
+    _setLoading(false);
+    return false; // Login fallido
   }
 }
