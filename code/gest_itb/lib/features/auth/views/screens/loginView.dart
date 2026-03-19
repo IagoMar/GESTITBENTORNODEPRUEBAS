@@ -167,13 +167,15 @@ class _LoginScreenState extends State<LoginScreen> {
                             final password = _passwordController.text;
 
                             // Creamos el usuario desde el ViewModel
-                            final usuario = Loginviewmodel().createUser(
+                             Loginviewmodel().login(
                               username,
                               password,
                             );
 
                             // Navegamos a la pantalla menú usando AppRouter
-                            Navigator.of(context,).pushNamed(AppRoutes.menu, arguments: usuario);
+                            Navigator.of(
+                              context,
+                            ).pushNamed(AppRoutes.menu, arguments: username);
                           } catch (e) {
                             // Mostrar error si está vacío
                             ScaffoldMessenger.of(context).showSnackBar(
