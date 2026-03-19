@@ -215,7 +215,7 @@ class StudentListScreen extends StatelessWidget {
       backgroundColor: completo ? AppColors.primaryBlue : Colors.grey.shade200,
       foregroundColor: completo
           ? Colors.white
-          : Colors.black38, // <--- Texto más oscuro cuando está deshabilitado
+          : Colors.black38, 
       elevation: completo ? 4 : 0,
       label: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),

@@ -4,22 +4,17 @@ import 'package:gest_itb/features/auth/views/screens/loginView.dart';
 import 'package:gest_itb/core/sharedModels/Usuario';
 import 'package:gest_itb/features/menu/views/menuScreen.dart';
 import 'package:gest_itb/features/studentAttendance/views/screens/studentAttendanceScreen.dart';
-import 'package:gest_itb/features/attendanceViewer/views/screens/attendanceViewerScreen.dart';
 import 'package:gest_itb/core/routing/Routes';
 
 class AppRouter {
   static Route generateRoute(RouteSettings settings) {
     switch (settings.name) {
       case AppRoutes.login:
-        return MaterialPageRoute(
-          builder: (_) => const LoginScreen(),
-        );
+        return MaterialPageRoute(builder: (_) => const LoginScreen());
 
       case AppRoutes.menu:
         final usuario = settings.arguments as Usuario;
-        return MaterialPageRoute(
-          builder: (_) => MenuScreen(usuario: usuario),
-        );
+        return MaterialPageRoute(builder: (_) => MenuScreen(usuario: usuario));
 
       case AppRoutes.student:
         final usuario = settings.arguments as Usuario;
