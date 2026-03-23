@@ -6,8 +6,7 @@ import 'package:gest_itb/core/theme/app_colors.dart'; // Asegúrate de tener tus
 class MenuScreen extends StatelessWidget {
   final Usuario usuario;
 
-  const MenuScreen({Key? key, required this.usuario}) : super(key: key);
-
+const MenuScreen({super.key, required this.usuario});
   @override
   Widget build(BuildContext context) {
     // Aplicamos la mayúscula al nombre

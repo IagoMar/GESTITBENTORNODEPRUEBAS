@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:gest_itb/core/sharedModels/Usuario';
 import 'package:gest_itb/services/auth_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class Loginviewmodel extends ChangeNotifier {
-final AuthService _authService = AuthService();  
+  final AuthService _authService = AuthService();
 
   bool _isLoading = false;
   bool get isLoading => _isLoading;
@@ -27,7 +28,7 @@ final AuthService _authService = AuthService();
       return true; // Login exitoso
     } on AuthException catch (e) {
       // Errores específicos de Supabase (ej. contraseña incorrecta)
-      _errorMessage = e.message; 
+      _errorMessage = e.message;
     } catch (e) {
       // Cualquier otro error
       _errorMessage = 'Error inesperado: $e';
@@ -35,5 +36,10 @@ final AuthService _authService = AuthService();
 
     _setLoading(false);
     return false; // Login fallido
+  }
+
+  // Crear usuario
+  Usuario createUser(String email, String password) {
+    return Usuario(id: 0, nombre: '', email: email, password: password);
   }
 }
