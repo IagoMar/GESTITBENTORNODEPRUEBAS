@@ -1,23 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:gest_itb/core/routing/Routes';
-import 'package:gest_itb/core/sharedModels/Usuario';
+import 'package:gest_itb/core/sharedModels/Usuario.dart';
 import 'package:gest_itb/core/theme/app_colors.dart'; // Asegúrate de tener tus colores aquí
 
 class MenuScreen extends StatelessWidget {
   final Usuario usuario;
 
-const MenuScreen({super.key, required this.usuario});
+  const MenuScreen({super.key, required this.usuario});
   @override
   Widget build(BuildContext context) {
     // Aplicamos la mayúscula al nombre
-    final String nombreFormateado = usuario.nombre.isNotEmpty 
+    final String nombreFormateado = usuario.nombre.isNotEmpty
         ? "${usuario.nombre[0].toUpperCase()}${usuario.nombre.substring(1).toLowerCase()}"
         : "Usuario";
 
     return Scaffold(
-      backgroundColor: Colors.grey.shade50, // Fondo gris muy suave para que resalten las cards
+      backgroundColor: Colors
+          .grey
+          .shade50, // Fondo gris muy suave para que resalten las cards
       appBar: AppBar(
-        title: const Text('Gest ITB', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text(
+          'Gest ITB',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
         centerTitle: true,
         backgroundColor: AppColors.primaryBlue,
         foregroundColor: Colors.white,
@@ -39,17 +44,27 @@ const MenuScreen({super.key, required this.usuario});
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Bienvenido de nuevo,', style: TextStyle(color: Colors.white70, fontSize: 16)),
+                const Text(
+                  'Bienvenido de nuevo,',
+                  style: TextStyle(color: Colors.white70, fontSize: 16),
+                ),
                 const SizedBox(height: 4),
                 Text(
                   nombreFormateado,
-                  style: const TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 28,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 Chip(
                   label: Text(usuario.esProfesor ? 'Profesor' : 'Estudiante'),
                   backgroundColor: AppColors.secundaryBlue.withOpacity(0.3),
-                  labelStyle: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                  labelStyle: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
@@ -60,16 +75,18 @@ const MenuScreen({super.key, required this.usuario});
             child: ListView(
               padding: const EdgeInsets.all(20.0),
               children: [
-                if (!usuario.esProfesor) 
+                if (!usuario.esProfesor)
                   _buildMenuCard(
                     context,
                     'Ver Mis Faltas',
                     'Consulta tu asistencia y justificaciones',
                     Icons.calendar_month_outlined,
                     AppColors.primaryBlue,
-                    () => Navigator.of(context).pushNamed(AppRoutes.student, arguments: usuario),
+                    () => Navigator.of(
+                      context,
+                    ).pushNamed(AppRoutes.student, arguments: usuario),
                   ),
-                
+
                 if (usuario.esProfesor)
                   _buildMenuCard(
                     context,
@@ -77,7 +94,9 @@ const MenuScreen({super.key, required this.usuario});
                     'Control de faltas de tus alumnos',
                     Icons.fact_check_outlined,
                     Colors.orange.shade700,
-                    () => Navigator.of(context).pushNamed(AppRoutes.teacher, arguments: usuario),
+                    () => Navigator.of(
+                      context,
+                    ).pushNamed(AppRoutes.teacher, arguments: usuario),
                   ),
 
                 _buildMenuCard(
@@ -91,7 +110,7 @@ const MenuScreen({super.key, required this.usuario});
 
                 const SizedBox(height: 20),
                 const Divider(),
-                
+
                 // Botón de salir más discreto o diferente
                 _buildMenuCard(
                   context,
@@ -99,7 +118,9 @@ const MenuScreen({super.key, required this.usuario});
                   'Salir de la aplicación de forma segura',
                   Icons.logout_rounded,
                   Colors.red.shade400,
-                  () => Navigator.of(context).pushNamedAndRemoveUntil(AppRoutes.login, (route) => false),
+                  () => Navigator.of(
+                    context,
+                  ).pushNamedAndRemoveUntil(AppRoutes.login, (route) => false),
                 ),
               ],
             ),
@@ -123,7 +144,10 @@ const MenuScreen({super.key, required this.usuario});
       elevation: 2,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
       child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 20,
+          vertical: 10,
+        ),
         leading: Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
@@ -132,9 +156,19 @@ const MenuScreen({super.key, required this.usuario});
           ),
           child: Icon(icon, color: color, size: 30),
         ),
-        title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17)),
-        subtitle: Text(subtitle, style: TextStyle(color: Colors.grey.shade600, fontSize: 13)),
-        trailing: const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
+        title: Text(
+          title,
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
+        ),
+        subtitle: Text(
+          subtitle,
+          style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
+        ),
+        trailing: const Icon(
+          Icons.arrow_forward_ios,
+          size: 16,
+          color: Colors.grey,
+        ),
         onTap: onTap,
       ),
     );

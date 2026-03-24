@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:gest_itb/core/sharedModels/Usuario';
+import 'package:gest_itb/core/sharedModels/Usuario.dart';
 import 'package:gest_itb/services/auth_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 

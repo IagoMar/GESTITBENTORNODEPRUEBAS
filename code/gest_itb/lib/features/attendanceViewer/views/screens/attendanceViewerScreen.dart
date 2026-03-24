@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:gest_itb/core/sharedModels/Usuario';
+import 'package:gest_itb/core/sharedModels/Usuario.dart';
 import 'package:gest_itb/core/sharedModels/absence.dart';
 import 'package:gest_itb/core/theme/app_colors.dart';
 import '../../viewModels/attendanceViewerVM.dart';

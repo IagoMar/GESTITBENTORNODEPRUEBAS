@@ -1,4 +1,4 @@
-import 'package:gest_itb/core/sharedModels/Usuario';
+import 'package:gest_itb/core/sharedModels/Usuario.dart';
 
 class TeacherModel {
   final Usuario perfil;

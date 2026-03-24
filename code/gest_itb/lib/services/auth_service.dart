@@ -26,6 +26,24 @@ class AuthService {
     );
   }
 
+  /// Verifica el código de 6 dígitos enviado al correo
+  Future<bool> verifyOTP({required String email, required String token}) async {
+    try {
+      final AuthResponse res = await _supabase.auth.verifyOTP(
+        type: OtpType.signup, // Le decimos que es un código de registro
+        token: token,         // El código de 6 dígitos
+        email: email,
+      );
+      
+      // Si la sesión no es nula, el código era correcto y el usuario ya está logueado
+      return res.session != null;
+    } catch (e) {
+      // Aquí puedes manejar el error si el código es incorrecto o ha caducado
+      throw Exception('Código incorrecto o caducado');
+    }
+  }
+
+
   // Cerrar sesión
   Future<void> signOut() async {
     await _supabase.auth.signOut();

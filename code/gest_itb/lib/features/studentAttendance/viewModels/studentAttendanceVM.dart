@@ -1,6 +1,6 @@
 // VM control de faltas por parte del profesor
 import 'package:flutter/material.dart';
-import 'package:gest_itb/core/sharedModels/Usuario';
+import 'package:gest_itb/core/sharedModels/Usuario.dart';
 import 'package:gest_itb/services/teacher_service.dart';
 import 'package:gest_itb/features/studentAttendance/models/teacher_model.dart';
 

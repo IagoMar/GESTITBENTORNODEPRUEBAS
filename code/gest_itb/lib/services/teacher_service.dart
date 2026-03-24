@@ -1,4 +1,4 @@
-import 'package:gest_itb/core/sharedModels/Usuario';
+import 'package:gest_itb/core/sharedModels/Usuario.dart';
 import 'package:gest_itb/features/studentAttendance/models/teacher_model.dart';
 
 class TeacherService {

@@ -1,6 +1,11 @@
 class AppRoutes {
+  static const welcomeScreen = "/welcomeScreen";
+  static const registerr = "/register";
   static const login = "/login";
+  static const verifyEmail = "/verifyEmail";
+
   static const menu = "/menu";
   static const student = "/student";
   static const teacher = "/teacher";
+  
 }

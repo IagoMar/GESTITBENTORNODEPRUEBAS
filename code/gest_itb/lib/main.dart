@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gest_itb/core/routing/appRouter.dart';
 import 'package:gest_itb/features/auth/views/screens/loginView.dart';
+import 'package:gest_itb/features/auth/views/screens/welcomeView.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() async {
@@ -33,7 +34,7 @@ class MyApp extends StatelessWidget {
       onGenerateRoute: AppRouter.generateRoute,
       // Dejamos tu LoginScreen por defecto. 
       // Más adelante, aquí pondremos el AuthGate para que detecte si ya hay un usuario activo.
-      home: const LoginScreen(), 
+      home: const WelcomeScreen(), 
     );
   }
 }
