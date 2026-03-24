@@ -63,4 +63,9 @@ class RegisterViewModel extends ChangeNotifier {
       password: password,
     );
   }
+    // Crear usuario
+  Usuario createUserr(String email, String password) {
+    return Usuario(id: 0, nombre: '', email: email, password: password);
+  }
+
 }

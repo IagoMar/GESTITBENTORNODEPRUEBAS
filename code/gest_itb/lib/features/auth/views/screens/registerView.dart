@@ -258,6 +258,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                       // 6. Navegación basada en el resultado
                                       // 6. Navegación basada en el resultado
                                       if (registroExitoso) {
+                                       final usuario = _viewModel.createUser(
+                                          email: email,
+                                          password: password,
+                                        );
+
                                         // En lugar de ir al menú, vamos a la pantalla de verificación
                                         // pasándole el correo para saber a quién verificar
                                         Navigator.of(
@@ -265,7 +270,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                         ).pushReplacementNamed(
                                           AppRoutes
                                               .verifyEmail, // Tendrás que añadir esta ruta en tu AppRoutes
-                                          arguments: email,
+                                          arguments: usuario,
                                         );
                                       } else {
                                         ScaffoldMessenger.of(
