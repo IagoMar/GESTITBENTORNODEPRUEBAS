@@ -3,26 +3,33 @@ import 'package:gest_itb/core/constants/app.assets.dart';
 import 'package:gest_itb/core/routing/Routes';
 import 'package:gest_itb/core/sharedModels/Usuario.dart';
 import 'package:gest_itb/core/theme/app_colors.dart';
-// Importa tu ViewModel de verificación
 import 'package:gest_itb/features/auth/viewModels/verifyEmailViewModel.dart';
-// ¡No olvides importar la librería Pinput!
 import 'package:pinput/pinput.dart';
 
-class VerifyEmailScreen extends StatelessWidget {
-  // Recibimos el email como argumento para mostrarlo en las instrucciones
+class VerifyEmailScreen extends StatefulWidget {
   final Usuario usuario;
-
 
   const VerifyEmailScreen({super.key, required this.usuario});
 
   @override
-  Widget build(BuildContext context) {
-    // 1. Instanciamos el ViewModel (Si usas MultiProvider en main, usa context.watch)
-    final VerifyEmailViewModel _viewModel = VerifyEmailViewModel();
+  State<VerifyEmailScreen> createState() => _VerifyEmailScreenState();
+}
 
-    // 2. Definimos el estilo de las cajitas OTP (Pinput) para que coincida con ITB
+class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
+  // Instancia única del ViewModel protegida por el StatefulWidget
+  final VerifyEmailViewModel _viewModel = VerifyEmailViewModel();
+
+  @override
+  void dispose() {
+    _viewModel.dispose(); // Limpiamos memoria (y el Timer) al salir
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // Definimos el estilo base de las cajitas
     final defaultPinTheme = PinTheme(
-      width: 60,  // Cajitas cuadradas perfectas
+      width: 60,
       height: 60,
       textStyle: const TextStyle(
         fontSize: 24,
@@ -30,13 +37,13 @@ class VerifyEmailScreen extends StatelessWidget {
         color: AppColors.primaryBlue,
       ),
       decoration: BoxDecoration(
-        color: Colors.grey.shade50, // Fondo sutil como en los inputs
-        borderRadius: BorderRadius.circular(12), // Redondeo de ITB
+        color: Colors.grey.shade50,
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.grey.shade300, width: 1.5),
       ),
     );
 
-    // Estilo cuando la cajita tiene el foco (Pulsada)
+    // Estilo cuando la cajita está seleccionada
     final focusedPinTheme = defaultPinTheme.copyWith(
       decoration: defaultPinTheme.decoration!.copyWith(
         border: Border.all(color: AppColors.primaryBlue, width: 2),
@@ -48,16 +55,13 @@ class VerifyEmailScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        iconTheme: const IconThemeData(color: AppColors.primaryBlue), // Botón de volver
+        iconTheme: const IconThemeData(color: AppColors.primaryBlue),
       ),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            // --- RESTRICCIÓN WEB/TABLET DE 600PX ---
             child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: 600, 
-              ),
+              constraints: const BoxConstraints(maxWidth: 600), // Límite web/tablet
               child: Padding(
                 padding: const EdgeInsets.all(24.0),
                 child: Column(
@@ -72,75 +76,65 @@ class VerifyEmailScreen extends StatelessWidget {
                     const Text(
                       'Crear Cuenta',
                       style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.primaryBlue,
+                        fontSize: 24, 
+                        fontWeight: FontWeight.bold, 
+                        color: AppColors.primaryBlue
                       ),
                     ),
                     const SizedBox(height: 12.0),
-                    const Text(
-                      'Casi hemos terminado',
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: AppColors.primaryBlue,
-                      ),
-                    ),
+                    
                     const SizedBox(height: 40.0),
 
-                    // -- INSTRUCCIONES CON EL CORREO --
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 12.0),
                       child: Text(
                         'Introduce el código de 6 dígitos que te hemos enviado a:\n',
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 16, color: Colors.grey.shade700, height: 1.5),
+                        style: TextStyle(
+                          fontSize: 16, 
+                          color: Colors.grey.shade700, 
+                          height: 1.5
+                        ),
                       ),
                     ),
                     Text(
-                      usuario.email,
+                      widget.usuario.email,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.secundaryBlue),
+                      style: const TextStyle(
+                        fontSize: 16, 
+                        fontWeight: FontWeight.bold, 
+                        color: AppColors.secundaryBlue
+                      ),
                     ),
                     const SizedBox(height: 60.0),
 
-                    // -- EL INPUT PINPUT (OTP) --
-                    // LISTENABLE BUILDER: Escucha los cambios del ViewModel
-                     ListenableBuilder(
+                    // LISTENABLE BUILDER: Escucha los cambios del ViewModel (Cargas y Timer)
+                    ListenableBuilder(
                       listenable: _viewModel,
                       builder: (context, child) {
                         return Column(
                           children: [
-                            // El Widget Pinput
+                            // --- INPUT OTP (PINPUT) ---
                             Pinput(
-                              length: 6, // 6 dígitos
+                              length: 6,
                               defaultPinTheme: defaultPinTheme,
                               focusedPinTheme: focusedPinTheme,
-                              enabled: !_viewModel.isLoading, // Se bloquea al cargar
-                              
-                              // EVENTO: Cuando el usuario rellena los 6 dígitos
+                              enabled: !_viewModel.isLoading,
                               onCompleted: (pin) async {
-                                // Ocultar el teclado
                                 FocusScope.of(context).unfocus();
 
-                                // Llamada al ViewModel
                                 final isVerified = await _viewModel.verifyCode(
-                                  email: usuario.email, 
+                                  email: widget.usuario.email,
                                   code: pin,
                                 );
 
-                                // Seguridad de Flutter al usar await
-                                if (!context.mounted) return;
+                                if (!mounted) return;
 
-                                // Navegación o manejo de errores
                                 if (isVerified) {
-                                  // Registro y verificación completados
-                                 Navigator.of(context).pushReplacementNamed(
-                                          AppRoutes.menu,
-                                          arguments: usuario
-
-                                          
-                                          
-                                        );
+                                  Navigator.of(context).pushReplacementNamed(
+                                    AppRoutes.menu,
+                                    arguments: widget.usuario,
+                                  );
                                 } else {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
@@ -155,23 +149,56 @@ class VerifyEmailScreen extends StatelessWidget {
                             
                             const SizedBox(height: 32.0),
 
-                            // Feedback visual de carga o botón opcional de reenviar
+                            // --- BOTÓN DE REENVIAR / TEMPORIZADOR ---
                             _viewModel.isLoading 
                               ? const SizedBox(
                                   height: 24,
                                   width: 24,
-                                  child: CircularProgressIndicator(color: AppColors.primaryBlue, strokeWidth: 3),
+                                  child: CircularProgressIndicator(
+                                    color: AppColors.primaryBlue, 
+                                    strokeWidth: 3
+                                  ),
                                 )
                               : TextButton(
-                                  onPressed: () {
-                                    // Aquí llamarías a _viewModel.resendCode()
-                                  },
-                                  child: const Text(
-                                    '¿No has recibido el código? Reenviar',
+                                  // Se desactiva pasándole 'null' si canResend es falso
+                                  onPressed: _viewModel.canResend 
+                                    ? () async {
+                                        FocusScope.of(context).unfocus();
+                                        
+                                        await _viewModel.resendOTP(email: widget.usuario.email); 
+
+                                        if (!mounted) return;
+
+                                        if (_viewModel.errorMessage != null) {
+                                          ScaffoldMessenger.of(context).showSnackBar(
+                                            SnackBar(
+                                              content: Text(_viewModel.errorMessage!),
+                                              backgroundColor: Colors.redAccent,
+                                              duration: const Duration(seconds: 3),
+                                            ),
+                                          );
+                                        } else {
+                                          ScaffoldMessenger.of(context).showSnackBar(
+                                            const SnackBar(
+                                              content: Text('¡Código reenviado! Revisa tu bandeja de entrada.'),
+                                              backgroundColor: Colors.green,
+                                              duration: Duration(seconds: 3),
+                                            ),
+                                          );
+                                        }
+                                      }
+                                    : null,
+                                  
+                                  child: Text(
+                                    _viewModel.cooldownSeconds > 0
+                                        ? 'Reenviar de nuevo en ${_viewModel.cooldownSeconds}s'
+                                        : '¿No has recibido el código? Reenviar',
                                     style: TextStyle(
-                                      color: AppColors.primaryBlue,
+                                      color: _viewModel.canResend ? AppColors.primaryBlue : Colors.grey,
                                       fontWeight: FontWeight.bold,
-                                      decoration: TextDecoration.underline,
+                                      decoration: _viewModel.canResend 
+                                          ? TextDecoration.underline 
+                                          : TextDecoration.none,
                                     ),
                                   ),
                                 ),

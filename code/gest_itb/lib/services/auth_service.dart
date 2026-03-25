@@ -42,6 +42,16 @@ class AuthService {
       throw Exception('Código incorrecto o caducado');
     }
   }
+  Future<void> resendOTP({required String email}) async {
+    try {
+      // Usamos el inicio de sesión por OTP como truco para reenviar el correo
+      await _supabase.auth.signInWithOtp(
+        email: email,
+      );
+    } catch (e) {
+      throw Exception('Error al reenviar el código: $e');
+    }
+  }
 
 
   // Cerrar sesión
